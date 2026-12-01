@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b1a" />
+  <title>G0700 – Luthier Centrifuge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative Animated Space Background Canvas -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-content">
+        <div class="code-badge">G0700 • ACOUSTIC SPACE WORKSHOP</div>
+
+        <div class="menu-emblem" aria-hidden="true">
+          <div class="emblem-ring outer"></div>
+          <div class="emblem-ring inner"></div>
+          <div class="emblem-core">
+            <span class="emblem-gem gem-cyan"></span>
+            <span class="emblem-gem gem-amber"></span>
+            <span class="emblem-gem gem-violet"></span>
+          </div>
+        </div>
+
+        <h1 class="game-title">LUTHIER<br /><span>CENTRIFUGE</span></h1>
+        <p class="game-tagline">Spin the soundboard drum, separate cosmic ores, and master thermal fret routes.</p>
+
+        <div class="level-picker" aria-label="Select Level">
+          <div class="level-picker-label">SELECT STAGE</div>
+          <div class="level-chips" id="level-chips">
+            <button type="button" class="level-chip selected" data-level="1">1</button>
+            <button type="button" class="level-chip" data-level="2">2</button>
+            <button type="button" class="level-chip" data-level="3">3</button>
+            <button type="button" class="level-chip" data-level="4">4</button>
+            <button type="button" class="level-chip" data-level="5">5</button>
+          </div>
+          <div class="level-preview-name" id="level-preview-name">Stage 1: Drum Calibration</div>
+        </div>
+
+        <div class="menu-actions">
+          <button type="button" id="btn-play" class="btn btn-primary btn-xl">
+            <span class="btn-icon">▶</span> PLAY
+          </button>
+          <div class="menu-sub-actions">
+            <button type="button" id="btn-instructions" class="btn btn-secondary">
+              <span class="btn-icon">?</span> INSTRUCTIONS
+            </button>
+            <button type="button" id="btn-settings" class="btn btn-secondary">
+              <span class="btn-icon">⚙</span> SETTINGS
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: INSTRUCTIONS -->
+    <section id="screen-instructions" class="screen" aria-label="Instructions">
+      <div class="panel-header">
+        <button type="button" id="btn-instr-back" class="btn-icon-only" aria-label="Back to Main Menu">◀</button>
+        <h2>WORKSHOP GUIDE</h2>
+        <div class="spacer"></div>
+      </div>
+
+      <div class="instructions-scroll">
+        <div class="guide-card">
+          <div class="guide-badge cyan">1</div>
+          <div class="guide-body">
+            <h3>Start the Centrifuge</h3>
+            <p>Tap the large <strong>START / STOP</strong> button to spin the central soundboard density drum. Mixed cosmic ores swirl inside and charge up for separation.</p>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-badge blue">2</div>
+          <div class="guide-body">
+            <h3>Rotate &amp; Adjust Speed</h3>
+            <p>Use <strong>◀ LEFT</strong> and <strong>RIGHT ▶</strong> to rotate the outer collector ring. Slide the <strong>Speed</strong> bar to control how fast ores separate and earn higher bonuses.</p>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-badge amber">3</div>
+          <div class="guide-body">
+            <h3>Separate Matching Ores</h3>
+            <p>Watch the glowing <strong>Next Ore</strong> in the center. Tap a <strong>Collector Route</strong> button (Top, Right, Bottom, Left) to launch it into the <strong>matching colored outer ring</strong>.</p>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-badge orange">4</div>
+          <div class="guide-body">
+            <h3>Manage Temperature Phases</h3>
+            <p>Ambient space shifts between <strong>Contraction (Cold)</strong> and <strong>Expansion (Hot)</strong>. Cold slows the drum down; Heat speeds it up! Adjust your speed slider to stay in control.</p>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-badge violet">5</div>
+          <div class="guide-body">
+            <h3>Avoid String Tension Blocks</h3>
+            <p>Vibrant acoustic strings tighten across certain routes after a pulse warning. Blocked routes turn <strong>crimson</strong>—switch routes or rotate the collector ring to keep ores flowing!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button type="button" id="btn-instr-play" class="btn btn-primary btn-lg">START WORKSHOP</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GAMEPLAY -->
+    <section id="screen-gameplay" class="screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-stat">
+          <span class="hud-label" id="hud-level-label">LVL 1/5</span>
+          <span class="hud-value" id="hud-collected">0 / 8</span>
+        </div>
+        <div class="hud-stat center">
+          <span class="hud-label">SCORE</span>
+          <span class="hud-value accent" id="hud-score">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">TIME</span>
+          <span class="hud-value" id="hud-timer">01:00</span>
+        </div>
+        <div class="hud-quick-btns">
+          <button type="button" id="btn-mute" class="hud-btn" aria-label="Toggle Sound" title="Sound">🔊</button>
+          <button type="button" id="btn-restart" class="hud-btn" aria-label="Restart Level" title="Restart">↻</button>
+          <button type="button" id="btn-pause" class="hud-btn" aria-label="Pause Game" title="Pause">❚❚</button>
+        </div>
+      </header>
+
+      <!-- Telemetry Bar: Temperature + Speed + Next Ore -->
+      <div class="telemetry-bar">
+        <div class="telemetry-card temp-card" id="temp-card">
+          <div class="telemetry-head">
+            <span>TEMP</span>
+            <span id="temp-phase-badge" class="phase-badge normal">OPTIMAL</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill temp-fill" id="temp-gauge-fill"></div>
+            <div class="gauge-thumb" id="temp-gauge-thumb"></div>
+          </div>
+        </div>
+
+        <div class="telemetry-card ore-card">
+          <div class="telemetry-head">
+            <span>NEXT ORE</span>
+            <span id="combo-badge" class="combo-badge">x1</span>
+          </div>
+          <div class="next-ore-row">
+            <span class="next-ore-dot" id="next-ore-dot"></span>
+            <span class="next-ore-name" id="next-ore-name">READY</span>
+          </div>
+        </div>
+
+        <div class="telemetry-card speed-card">
+          <div class="telemetry-head">
+            <span>RPM</span>
+            <span id="rpm-value">0 RPM</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill speed-fill" id="rpm-gauge-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2D Canvas Stage -->
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div class="stage-banner" id="stage-banner" aria-live="polite"></div>
+      </div>
+
+      <!-- Touch Controls Dock -->
+      <footer class="controls-dock">
+        <!-- Collector Route Selection Buttons -->
+        <div class="route-buttons" aria-label="Collector Route Selection">
+          <button type="button" class="route-btn active" data-route="0" id="route-btn-0">
+            <span class="route-dir">▲ TOP</span>
+            <span class="route-color-pill" id="route-pill-0">CYAN</span>
+          </button>
+          <button type="button" class="route-btn" data-route="1" id="route-btn-1">
+            <span class="route-dir">▶ RIGHT</span>
+            <span class="route-color-pill" id="route-pill-1">CYAN</span>
+          </button>
+          <button type="button" class="route-btn" data-route="2" id="route-btn-2">
+            <span class="route-dir">▼ BTM</span>
+            <span class="route-color-pill" id="route-pill-2">CYAN</span>
+          </button>
+          <button type="button" class="route-btn" data-route="3" id="route-btn-3">
+            <span class="route-dir">◀ LEFT</span>
+            <span class="route-color-pill" id="route-pill-3">CYAN</span>
+          </button>
+        </div>
+
+        <!-- Primary Centrifuge Controls -->
+        <div class="primary-controls">
+          <button type="button" id="btn-rotate-left" class="btn-ctrl btn-rotate" aria-label="Rotate Left">
+            <span class="ctrl-arrow">↺</span>
+            <span class="ctrl-label">LEFT</span>
+          </button>
+
+          <button type="button" id="btn-start-stop" class="btn-ctrl btn-power stopped">
+            <span class="power-led"></span>
+            <span class="power-text" id="power-text">START</span>
+          </button>
+
+          <button type="button" id="btn-rotate-right" class="btn-ctrl btn-rotate" aria-label="Rotate Right">
+            <span class="ctrl-arrow">↻</span>
+            <span class="ctrl-label">RIGHT</span>
+          </button>
+        </div>
+
+        <!-- Speed Control Slider -->
+        <div class="slider-row">
+          <label for="speed-slider" class="slider-label">SPEED</label>
+          <input type="range" id="speed-slider" min="1" max="5" step="0.5" value="2.5" aria-label="Centrifuge Speed" />
+          <span class="slider-val" id="speed-slider-val">2.5x</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- SCREEN 4: GAME RESULT -->
+    <section id="screen-result" class="screen" aria-label="Game Result">
+      <div class="result-card">
+        <div class="result-badge" id="result-badge">STAGE 1</div>
+        <h2 class="result-title" id="result-title">LEVEL COMPLETE!</h2>
+        <p class="result-subtitle" id="result-subtitle">Harmonic separation calibrated cleanly.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span class="stat-value accent" id="res-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ORES COLLECTED</span>
+            <span class="stat-value" id="res-collected">0 / 8</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ACCURACY</span>
+            <span class="stat-value" id="res-accuracy">100%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">STATUS</span>
+            <span class="stat-value" id="res-status">PASSED</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-next-level" class="btn btn-primary btn-lg">NEXT LEVEL ▶</button>
+          <button type="button" id="btn-play-again" class="btn btn-secondary btn-lg">PLAY AGAIN</button>
+          <button type="button" id="btn-result-menu" class="btn btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: SETTINGS -->
+    <div id="modal-settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="settings-title">SETTINGS</h2>
+          <button type="button" id="btn-settings-close" class="btn-icon-only" aria-label="Close Settings">✕</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Sound Effects &amp; Audio</div>
+            <div class="setting-desc">Synthesized drum hum, chimes &amp; alerts</div>
+          </div>
+          <button type="button" id="btn-settings-mute" class="toggle-pill on">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Haptic Vibration</div>
+            <div class="setting-desc">Subtle touch pulse on mobile devices</div>
+          </div>
+          <button type="button" id="btn-settings-haptics" class="toggle-pill on">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Fret Route Labels</div>
+            <div class="setting-desc">Show ore color names on collector buttons</div>
+          </div>
+          <button type="button" id="btn-settings-labels" class="toggle-pill on">ON</button>
+        </div>
+
+        <button type="button" id="btn-settings-done" class="btn btn-primary btn-lg">DONE</button>
+      </div>
+    </div>
+
+    <!-- MODAL: PAUSE -->
+    <div id="modal-pause" class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <h2 id="pause-title" class="pause-title">WORKSHOP PAUSED</h2>
+        <p class="pause-sub" id="pause-level-info">Stage 1: Drum Calibration</p>
+        <div class="pause-actions">
+          <button type="button" id="btn-resume" class="btn btn-primary btn-lg">▶ RESUME</button>
+          <button type="button" id="btn-pause-restart" class="btn btn-secondary btn-lg">↻ RESTART LEVEL</button>
+          <button type="button" id="btn-pause-mute" class="btn btn-secondary">🔊 SOUND: ON</button>
+          <button type="button" id="btn-pause-menu" class="btn btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
